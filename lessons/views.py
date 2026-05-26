@@ -2,14 +2,17 @@ from rest_framework.generics import CreateAPIView, DestroyAPIView, ListAPIView, 
 from rest_framework.viewsets import ModelViewSet
 
 from lessons.models import Courses, Lessons
-from lessons.serializers import CourseSerializer, LessonSerializer
+from lessons.serializers import CourseDetailSerializer, CourseSerializer, LessonSerializer
 
 # Create your views here.
 
 class CourseViewSet(ModelViewSet):
 
     queryset = Courses.objects.all()
-    serializer_class = CourseSerializer
+    def get_serializer_class(self):
+        if self.action == "retrieve":
+            return CourseDetailSerializer
+        return CourseSerializer
 
 
 class LessonCreateApiView(CreateAPIView):
